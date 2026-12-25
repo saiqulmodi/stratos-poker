@@ -209,6 +209,69 @@
       .my-cards { margin-right: 0; }
       .btn-action { padding: 9px 12px; }
     }
+    /* ---- Fits any window with no scrolling (25-Dec-2026, Stratos issue #42 "not looking good enough"): the table fills
+       whatever space is left; on phones the log opens over the table and the after-hand review sits on the table ---- */
+    html, body { height: 100%; overflow: hidden; }
+    body { justify-content: flex-start; background: radial-gradient(circle at 50% 0, #14243f 0%, #090d16 70%); }
+    .btn-action, .preset-btn { min-height: 44px; }
+    #lobbyView { height: 100dvh; padding: 12px 16px; justify-content: safe center; }
+    .lobby-header { padding: 12px 18px; }
+    .table-grid { gap: 12px; }
+    .table-card { padding: 14px 16px; gap: 8px; background: linear-gradient(160deg, #12382f, #0d1b2a); border-color: #1f5f4c; }
+    .table-card h3 { color: #fde68a; }
+    .table-card.note { background: #1e1b4b; border-color: #6366f1; }
+    .goal { color: #e2e8f0; font-size: 15px; margin: 0 0 12px; line-height: 1.45; }
+    .modal-card { padding: 20px; }
+    #arenaView { width: 100%; height: 100dvh; padding: 6px 8px; gap: 6px; flex-direction: column; }
+    .top-bar { width: 100%; margin: 0; padding: 0; flex: 0 0 auto; flex-wrap: nowrap; }
+    #btnLog { display: none; }
+    #alertBanner { padding: 8px 10px; min-height: 40px; display: flex; align-items: center; justify-content: center; line-height: 1.2; }
+    .arena-layout { flex: 1 1 auto; min-height: 0; width: 100%; flex-flow: row nowrap; align-items: stretch; gap: 8px; position: relative; }
+    .table-container { flex: 1 1 auto; min-width: 0; min-height: 0; padding: 0; }
+    .felt { flex: 1 1 auto; min-height: 0; width: 100%; position: relative; }
+    .felt canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border: 0; background: none; box-shadow: none; }
+    .control-panel { margin: 6px 0 0; gap: 6px; flex: 0 0 auto; width: 100%; }
+    .controls { flex-wrap: nowrap; gap: 8px; }
+    button.action-btn { min-height: 48px; }
+    .raise-controls { padding: 3px 10px; }
+    .chat-panel { width: 250px; height: auto; flex: 0 0 auto; }
+    #reviewPanel, #twoPlayerChoice { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); margin: 0; width: min(640px, calc(100% - 8px)); max-height: calc(100% - 8px); overflow-y: auto; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
+    #reviewPanel .btn-action { position: absolute; right: 4px; top: 4px; padding: 4px 14px; background: #475569; }
+    #reviewPanel h3 { padding-right: 52px; min-height: 40px; align-items: center; }
+    .raise-controls input[type="range"] { height: 40px; }
+    @media (min-width: 760px) and (max-height: 640px) { .table-card .stage { display: none; } }
+    .review-row { padding: 4px 0; }
+    @media (max-width: 759px) {
+      #lobbyView { padding: 8px; gap: 8px; }
+      .lobby-header { padding: 8px 12px; gap: 6px; border-radius: 10px; }
+      .lobby-header h2 { font-size: 19px; }
+      .table-grid { grid-template-columns: 1fr; gap: 6px; }
+      .table-card { display: grid; grid-template-columns: 1fr auto; padding: 6px 10px; gap: 0 10px; align-items: center; border-radius: 10px; }
+      .table-card h3 { font-size: 15px; }
+      .table-card .btn-action { grid-column: 2; grid-row: 1 / 3; }
+      .table-card .stage { display: none; }
+      .table-card.note { display: block; } .table-card.note .table-meta { font-size: 12.5px; }
+      .top-bar { flex-wrap: wrap; gap: 4px; }
+      .top-bar .w { display: none; }
+      .top-bar > div:first-child { flex: 1 1 auto; gap: 4px !important; }
+      .top-bar .btn-action { padding: 4px 0; width: 44px; font-size: 16px; }
+      #btnLog { display: inline-block; }
+      #alertBanner { order: 3; flex: 1 1 100%; padding: 4px 8px; min-height: 38px; height: 38px; font-size: 13px; }
+      .chat-panel { display: none; position: absolute; inset: 0; width: auto; z-index: 6; }
+      .chat-panel.open { display: flex; }
+      .chat-input { font-size: 16px; }
+      .control-panel { display: grid; grid-template-columns: 1fr 1.25fr 1fr 1fr; gap: 6px; align-items: stretch; }
+      .controls { display: contents; }
+      .my-cards { grid-column: 1; grid-row: 1; gap: 4px; align-items: center; justify-content: center; }
+      .card-tile { width: 37px; height: 56px; }
+      .raise-controls { grid-column: 2 / 5; grid-row: 1; gap: 4px 6px; padding: 5px 8px; flex-wrap: wrap; justify-content: space-between; }
+      .raise-controls input[type="range"] { flex: 1 1 55%; min-width: 0; }
+      .preset-btn { flex: 1 1 26%; min-height: 40px; font-size: 13px; }
+      button.action-btn { padding: 4px 2px; font-size: 14px; }
+      .review-row { font-size: 12.5px; gap: 2px 8px; } #reviewPanel { padding: 6px 10px; } .mini-card { padding: 1px 4px; font-size: 12px; min-width: 26px; }
+      .review-board { margin-bottom: 4px; }
+    }
+    @media (max-width: 759px) and (max-height: 640px) { #reviewPanel .faded-note { display: none; } }
   </style>
 </head>
 <body onclick="unlockAudioContext()">
@@ -216,6 +279,7 @@
   <div id="registerOverlay">
     <div class="modal-card">
       <h2>♠️ Stratos Poker Arena</h2>
+      <p class="goal"><b>Goal:</b> win the other players' chips.<br>Use your 2 cards and the 5 on the table: the best 5-card hand takes the pot.</p>
       <div class="auth-tabs" role="tablist">
         <button type="button" id="tabRegister" class="on" onclick="showAuthPane('register')">Email + phone</button>
         <button type="button" id="tabLogin" onclick="showAuthPane('login')">PIN sign-in</button>
@@ -311,25 +375,28 @@
   <div id="arenaView">
     <div class="top-bar">
       <div style="display:flex; gap:6px;">
-        <button class="btn-action" style="background: #334155;" onclick="leaveTableToLobby()">⬅ Lobby</button>
-        <button class="btn-action" style="background: #0284c7;" onclick="openHandHistory()">📜 History</button>
-        <button class="btn-action" style="background: #eab308; color: #000;" onclick="openLeaderboard()">🏆 Rank</button>
-        <button class="btn-action" style="background: #4f46e5;" onclick="addHouseBot()">🤖 +Bot</button>
-        <button class="btn-action" style="background: #64748b;" onclick="removeHouseBot()">-Bot</button>
+        <button class="btn-action" style="background: #334155;" onclick="leaveTableToLobby()" title="Lobby" aria-label="Lobby">⬅ <span class="w">Lobby</span></button>
+        <button class="btn-action" style="background: #0284c7;" onclick="openHandHistory()" title="Hand history" aria-label="Hand history">🃏 <span class="w">History</span></button>
+        <button class="btn-action" style="background: #eab308; color: #000;" onclick="openLeaderboard()">🏆 <span class="w">Rank</span></button>
+        <button class="btn-action" style="background: #4f46e5;" onclick="addHouseBot()" title="Add a computer player" aria-label="Add a computer player">🤖+<span class="w"> Bot</span></button>
+        <button class="btn-action" style="background: #64748b;" onclick="removeHouseBot()" title="Remove a computer player" aria-label="Remove a computer player">🤖−<span class="w"> Bot</span></button>
       </div>
       <div id="alertBanner">Connecting to table...</div>
-      <button class="btn-action" id="btnAudioToggle" onclick="toggleAudio(event)">🔊 Sound: ON</button>
+      <button class="btn-action" id="btnLog" style="background: #334155;" onclick="toggleLog()" title="Table log and chat" aria-label="Table log and chat">💬</button>
+      <button class="btn-action" id="btnAudioToggle" onclick="toggleAudio(event)" title="Sound on / off" aria-label="Sound on or off">🔊 <span class="w">Sound: ON</span></button>
     </div>
 
+    <div class="arena-layout">
+      <div class="table-container">
+        <div class="felt">
+        <canvas id="tableCanvas"></canvas>
     <div id="twoPlayerChoice" role="group" aria-label="Start with two players">
       <p>2 players at the table. A hand needs 3: add an AI player, or wait for a 3rd player?</p>
       <button class="btn-action" style="background: #4f46e5;" onclick="chooseAiPlayer()">🤖 Play with AI player</button>
       <button class="btn-action" style="background: #475569;" onclick="chooseWaitForPlayer()">⏳ Wait for 3rd player</button>
     </div>
-
-    <div class="arena-layout">
-      <div class="table-container">
-        <canvas id="tableCanvas" width="860" height="520"></canvas>
+        <div id="reviewPanel" aria-live="polite"></div>
+        </div>
         <div class="control-panel">
           <div class="controls">
             <div class="my-cards" id="myHoleCards">
@@ -344,7 +411,7 @@
 
           <div class="raise-controls" id="raiseControls">
             <span style="font-size: 13px; font-weight: bold; color: #4ade80;" id="raiseValueLabel">Rs. 40</span>
-            <input type="range" id="raiseSlider" min="40" max="1000" step="10" oninput="updateRaiseLabel()" />
+            <input type="range" id="raiseSlider" min="40" max="1000" step="10" value="40" oninput="updateRaiseLabel()" />
             <button class="preset-btn" onclick="setRaisePreset('MIN')">Min</button>
             <button class="preset-btn" onclick="setRaisePreset('2X')">2x</button>
             <button class="preset-btn" onclick="setRaisePreset('ALLIN')" style="color: #f43f5e; font-weight: bold;">All-In</button>
@@ -364,7 +431,6 @@
       </div>
     </div>
 
-    <div id="reviewPanel" aria-live="polite"></div>
   </div>
 
   <script>
@@ -937,10 +1003,11 @@
     let soundEnabled = stored("poker_sound") !== "off";
 
     function initAudioContext() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      try { if (!audioCtx && AC) audioCtx = new AC(); } catch (e) {}     // no sound on this device: play on without it
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function showSoundLabel() { btnAudio.innerText = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF"; }
+    function showSoundLabel() { btnAudio.innerHTML = soundEnabled ? '🔊 <span class="w">Sound: ON</span>' : '🔇 <span class="w">Sound: OFF</span>'; }
     function unlockAudioContext() {
       if (soundEnabled) initAudioContext();
     }
@@ -952,6 +1019,7 @@
       if (soundEnabled) { initAudioContext(); playAudio("turn"); }
     }
     showSoundLabel();
+    function toggleLog(off) { document.querySelector(".chat-panel").classList.toggle("open", off === true ? false : undefined); }
 
     function showToast(text) {
       const t = document.getElementById("toast");
@@ -1074,8 +1142,10 @@
       if (!servedByServer) {
         const btn = document.getElementById("guestBtn");
         btn.disabled = true;
+        btn.innerText = "Finding a table...";
         serverUp().then((up) => {
           btn.disabled = false;
+          btn.innerText = "Enter Arena Lobby";
           if (up) { authRequest("/api/guest", { name, token: authToken || "" }, errBox, btn); return; }
           offline = true;
           unlockAudioContext();
@@ -1257,7 +1327,7 @@
         localPlayerId = p.player_id;
         localPlayerName = p.name;
         document.getElementById("lobbyPlayerLabel").innerText = `Player: ${p.name} | Rs. ${p.chips} | 🤖 vs computer`;
-        note = `<div class="table-card"><h3>🤖 Play against the computer</h3>
+        note = `<div class="table-card note"><h3>🤖 Play against the computer</h3>
           <div class="table-meta">The live tables are closed right now, so computer players join you. Your chips stay on this device.</div></div>`;
       }
       {
@@ -1270,7 +1340,7 @@
                 <span>Blinds: <b>${t.blinds}</b></span>
                 <span class="${isFull ? 'badge-full' : 'badge-open'}">${t.players_count}/${t.max_players} Seated</span>
               </div>
-              <div class="table-meta">
+              <div class="table-meta stage">
                 <span>Stage: ${t.stage}</span>
                 <span>Pot: Rs. ${t.pot}</span>
               </div>
@@ -1286,7 +1356,8 @@
     function joinTable(tableId) {
       currentTableId = tableId;
       document.getElementById("lobbyView").style.display = "none";
-      document.getElementById("arenaView").style.display = "block";
+      document.getElementById("arenaView").style.display = "flex";
+      toggleLog(true);
       layoutCanvas();
       reconnectDelay = 1000;
       connectWebSocket(tableId, localPlayerId, localPlayerName);
@@ -1313,9 +1384,10 @@
       const panel = document.getElementById("reviewPanel");
       const r = gameState.stage === "SHOWDOWN" ? gameState.review : null;
       if (!r || !r.players || !r.players.length) { panel.style.display = "none"; return; }
+      if (reviewClosedFor === r.hand_no) { panel.style.display = "none"; return; }
       const board = (r.board || []).map((c, i) => miniCard(c, i >= r.played)).join("");
       const note = r.played < (r.board || []).length
-        ? `<span>(faded cards were not dealt in the hand - shown only to compare)</span>` : "";
+        ? `<span class="faded-note">(faded cards were not dealt in the hand - shown only to compare)</span>` : "";
       const rows = r.players.map(p => `
         <div class="review-row${p.id === localPlayerId ? " me" : ""}">
           <b>${esc(p.name)}${p.id === localPlayerId ? " (You)" : ""}</b>
@@ -1323,7 +1395,7 @@
           <span class="verdict ${p.right ? "verdict-right" : "verdict-wrong"}">${p.right ? "✔" : "✘"} ${esc(p.verdict)}</span>
         </div>`).join("");
       panel.innerHTML = `
-        <h3><span>🔍 Hand #${esc(r.hand_no)} review - all cards</span><span style="color:#facc15;">Next hand in ${esc(gameState.review_left)}s</span></h3>
+        <h3><span>🔍 Hand #${esc(r.hand_no)} review - all cards</span><span style="color:#facc15;">Next hand in ${esc(gameState.review_left)}s <button class="btn-action" onclick="closeReview()" aria-label="Close the review">✕</button></span></h3>
         <div class="review-board">Board: ${board} ${note}</div>
         ${rows}`;
       panel.style.display = "block";
@@ -1331,10 +1403,10 @@
         reviewShownFor = r.hand_no;
         const mine = r.players.find(p => p.id === localPlayerId);
         if (mine) track("hand_review", { level: mine.result + (mine.right ? "_right" : "_wrong") });
-        try { panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
       }
     }
-    let reviewShownFor = null;
+    let reviewShownFor = null, reviewClosedFor = null;
+    function closeReview() { reviewClosedFor = gameState.review && gameState.review.hand_no; renderReview(); }
 
     // Exactly 2 players seated and waiting: let them add an AI player or wait for a 3rd person.
     let waitChosenAt = null;            // "table|player ids" when this player chose to wait
@@ -1504,7 +1576,7 @@
           document.title = `${gameState.table_name || 'Stratos'} Arena`;
         }
 
-        banner.innerText = gameState.banner_message;
+        banner.innerText = String(gameState.banner_message || "").replace(/ \[.*\]/, "");   // pot-by-pot details stay in the log
         if (gameState.is_alert) banner.classList.add("alert-active");
         else banner.classList.remove("alert-active");
 
@@ -1634,193 +1706,101 @@
       }
     }
 
-    function drawChipStack(x, y, amount) {
-      if (amount <= 0) return;
-      
-      const denoms = [
-        { val: 500, color: "#eab308", border: "#fef08a" },
-        { val: 100, color: "#dc2626", border: "#fca5a5" },
-        { val: 50,  color: "#2563eb", border: "#93c5fd" },
-        { val: 10,  color: "#16a34a", border: "#86efac" }
-      ];
-
-      let remaining = amount;
-      let stackCount = 0;
-
-      for (const d of denoms) {
-        const count = Math.floor(remaining / d.val);
-        const drawCount = Math.min(count, 4);
-        for (let i = 0; i < drawCount; i++) {
-          const dy = y - (stackCount * 4);
-          
-          ctx.beginPath();
-          ctx.ellipse(x, dy + 2, 13, 6, 0, 0, 2 * Math.PI);
-          ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.ellipse(x, dy, 13, 6, 0, 0, 2 * Math.PI);
-          ctx.fillStyle = d.color;
-          ctx.fill();
-          ctx.strokeStyle = d.border;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          stackCount++;
-          if (stackCount >= 7) break;
-        }
-        remaining %= d.val;
-        if (stackCount >= 7) break;
-      }
-    }
-
-    // Wide table on computers, tall table on phones held upright.
-    const WIDE = { w: 860, h: 520, rail: [380, 210], rx: 320, ry: 160, bet: [68, 42], card: [44, 60, 52] };
-    const TALL = { w: 440, h: 600, rail: [205, 270], rx: 150, ry: 215, bet: [50, 75], card: [36, 50, 40] };
-    let L = WIDE;
+    // The table is drawn at the real size of its space (sharp on every screen). On a big screen everything grows with it.
+    let L = null;
     function layoutCanvas() {
-      const next = window.innerWidth < 760 ? TALL : WIDE;
-      if (next !== L || canvas.width !== next.w) {
-        L = next;
-        canvas.width = L.w;
-        canvas.height = L.h;
-      }
+      const r = canvas.parentElement.getBoundingClientRect();
+      if (r.width < 50 || r.height < 50) return;
+      const d = Math.min(3, window.devicePixelRatio || 1), s = Math.min(1.8, Math.max(1, Math.min(r.width / 600, r.height / 380)));
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+      L = { w: r.width / s, h: r.height / s, k: d * s, small: r.width < 520 };
       drawTable();
     }
     window.addEventListener("resize", layoutCanvas);
+    if (window.ResizeObserver) new ResizeObserver(layoutCanvas).observe(canvas.parentElement);
 
+    function pill(x, y, text, color) {
+      ctx.font = "bold 12px sans-serif";
+      const w = ctx.measureText(text).width + 14;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - 10, w, 20, 10);
+      ctx.fillStyle = "rgba(2, 6, 23, 0.8)"; ctx.fill();
+      ctx.fillStyle = color; ctx.textAlign = "center"; ctx.fillText(text, x, y + 4);
+    }
     function drawTable() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!L) return;
+      ctx.setTransform(L.k, 0, 0, L.k, 0, 0);
+      ctx.clearRect(0, 0, L.w, L.h);
+      const seatR = L.small ? 33 : 38, cx = L.w / 2, cy = L.h / 2;
+      const rx = L.w / 2 - seatR - 8, ry = L.h / 2 - seatR - 14;
 
-      ctx.beginPath();
-      ctx.ellipse(canvas.width / 2, canvas.height / 2, L.rail[0], L.rail[1], 0, 0, 2 * Math.PI);
-      ctx.strokeStyle = "#b45309";
-      ctx.lineWidth = 14;
-      ctx.stroke();
-
-      const rx = L.rx, ry = L.ry;
-      const cx = canvas.width / 2, cy = canvas.height / 2;
+      // wooden rail and felt
+      const wood = ctx.createLinearGradient(0, cy - ry, 0, cy + ry);
+      wood.addColorStop(0, "#b45309"); wood.addColorStop(0.5, "#7c2d12"); wood.addColorStop(1, "#451a03");
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx + 9, ry + 9, 0, 0, 2 * Math.PI); ctx.fillStyle = wood; ctx.fill();
+      const felt = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(rx, ry));
+      felt.addColorStop(0, "#0f8a63"); felt.addColorStop(0.7, "#065f46"); felt.addColorStop(1, "#053b2e");
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx - 5, ry - 5, 0, 0, 2 * Math.PI); ctx.fillStyle = felt; ctx.fill();
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.35)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.86, ry * 0.86, 0, 0, 2 * Math.PI); ctx.stroke();
 
       for (let s = 0; s < 5; s++) {
         const angle = (2 * Math.PI * s / 5) + (Math.PI / 2);
-        const x = cx + rx * Math.cos(angle);
-        const y = cy + ry * Math.sin(angle);
-
+        const x = cx + rx * Math.cos(angle), y = cy + ry * Math.sin(angle);
         const p = (gameState.players || []).find(item => item.seat === s);
         const isTurn = (gameState.active_turn_seat === s);
         const isDealer = (gameState.dealer_seat === s);
 
-        ctx.fillStyle = p ? (p.folded ? "#1e293b" : "#0f172a") : "#1e293b";
-        ctx.beginPath();
-        ctx.arc(x, y, 42, 0, 2 * Math.PI);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(x, y, seatR, 0, 2 * Math.PI);
+        ctx.fillStyle = p ? (p.folded ? "#1e293b" : (p.id === localPlayerId ? "#172554" : "#0f172a")) : "#1e293b"; ctx.fill();
         ctx.strokeStyle = isTurn ? "#facc15" : (p ? (p.connected ? "#22c55e" : "#64748b") : "#475569");
-        ctx.lineWidth = isTurn ? 4 : (p ? 2 : 1);
-        ctx.stroke();
+        ctx.lineWidth = isTurn ? 4 : (p ? 2 : 1); ctx.stroke();
 
         if (isTurn && gameState.turn_time_left !== undefined) {
-          const totalTime = 60;
-          const timeLeft = Math.max(0, gameState.turn_time_left);
-          const ratio = timeLeft / totalTime;
-
-          ctx.beginPath();
-          ctx.arc(x, y, 48, -Math.PI / 2, (-Math.PI / 2) + (2 * Math.PI * ratio), false);
-          ctx.strokeStyle = timeLeft <= 10 ? "#ef4444" : "#38bdf8";
-          ctx.lineWidth = 4;
-          ctx.stroke();
-
-          ctx.fillStyle = timeLeft <= 10 ? "#ef4444" : "#0284c7";
-          ctx.beginPath();
-          ctx.roundRect(x - 22, y - 48, 44, 20, 4);
-          ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 11px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(`${timeLeft}s`, x, y - 34);
+          const timeLeft = Math.max(0, gameState.turn_time_left), hot = timeLeft <= 10;
+          ctx.beginPath(); ctx.arc(x, y, seatR + 5, -Math.PI / 2, (-Math.PI / 2) + (2 * Math.PI * timeLeft / 60), false);
+          ctx.strokeStyle = hot ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 4; ctx.stroke();
+          pill(x, y - seatR + 2, `${timeLeft}s`, hot ? "#fca5a5" : "#7dd3fc");
         }
 
         let nameLabel = `Seat ${s + 1}`;
         if (p) {
-          if (p.is_bot) nameLabel = `🤖 ${p.name}`;
+          if (p.is_bot) nameLabel = `🤖 ${p.name.replace("Bot_", "")}`;
           else if (!p.connected) nameLabel = `${p.name} (Away)`;
-          else if (p.all_in) nameLabel = `${p.name} (All-In)`;
-          else if (p.folded) nameLabel = `${p.name} (Fold)`;
           else nameLabel = p.name;
+          if (p.folded) nameLabel = "✖ Fold"; else if (p.all_in) nameLabel = "ALL-IN";
         }
+        const wide = seatR * 2 + 8;
+        ctx.textAlign = "center"; ctx.font = "bold 12px sans-serif";
+        ctx.fillStyle = p ? (p.folded || !p.connected ? "#94a3b8" : (p.all_in ? "#fca5a5" : "#ffffff")) : "#94a3b8";
+        ctx.fillText(nameLabel, x, y - 2, wide);
+        ctx.font = "bold 12px sans-serif"; ctx.fillStyle = p ? (p.connected ? "#4ade80" : "#94a3b8") : "#64748b";
+        ctx.fillText(p ? `Rs. ${p.chips}` : "Empty", x, y + 14, wide);
 
-        ctx.fillStyle = p ? (p.folded || !p.connected ? "#64748b" : "#ffffff") : "#94a3b8";
-        ctx.font = "bold 12px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(nameLabel, x, y - 8);
-
-        ctx.fillStyle = p ? (p.connected ? "#4ade80" : "#94a3b8") : "#64748b";
-        ctx.font = "11px sans-serif";
-        ctx.fillText(p ? `Rs. ${p.chips}` : "Empty", x, y + 8);
-
+        // bets: top and bottom seats towards the middle, side seats just below the seat, so they never cover the cards
         if (p && p.current_bet > 0) {
-          const betX = cx + (rx - L.bet[0]) * Math.cos(angle);
-          const betY = cy + (ry - L.bet[1]) * Math.sin(angle);
-          drawChipStack(betX, betY, p.current_bet);
-          ctx.fillStyle = "#facc15";
-          ctx.font = "bold 11px sans-serif";
-          ctx.fillText(`Rs. ${p.current_bet}`, betX, betY + 16);
+          const side = Math.abs(Math.cos(angle)) > 0.9;
+          pill(x, side ? y + seatR + 17 : (y < cy ? y + seatR + 14 : y - seatR - 15), `🪙 ${p.current_bet}`, "#facc15");
         }
-
         if (p && isDealer) {
-          ctx.beginPath();
-          ctx.arc(x + 32, y - 28, 13, 0, 2 * Math.PI);
-          ctx.fillStyle = "#ffffff";
-          ctx.fill();
-          ctx.strokeStyle = "#000000";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.fillStyle = "#000000";
-          ctx.font = "bold 12px sans-serif";
-          ctx.fillText("D", x + 32, y - 24);
+          ctx.beginPath(); ctx.arc(x + seatR * 0.78, y + seatR * 0.78, 10, 0, 2 * Math.PI);
+          ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#000000"; ctx.font = "bold 12px sans-serif"; ctx.fillText("D", x + seatR * 0.78, y + seatR * 0.78 + 4);
         }
       }
 
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(cx - 70, cy - 70, 140, 28);
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(cx - 70, cy - 70, 140, 28);
+      pill(cx, cy - 20, `Pot: Rs. ${gameState.pot || 0}`, "#fde047");
 
-      ctx.fillStyle = "#facc15";
-      ctx.font = "bold 13px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(`Pot: Rs. ${gameState.pot || 0}`, cx, cy - 52);
-
-      if (gameState.pot > 0) {
-        drawChipStack(cx, cy - 30, gameState.pot);
-      }
-
-      if (gameState.community_cards && gameState.community_cards.length > 0) {
-        const [cw, ch, gap] = L.card;
-        const startX = cx - (gameState.community_cards.length * gap) / 2;
-        gameState.community_cards.forEach((card, idx) => {
-          const cardX = startX + idx * gap;
-          const cardY = cy + 2;
-          const fmt = formatCard(card);
-
-          ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
-          ctx.fillRect(cardX + 2, cardY + 2, cw, ch);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(cardX, cardY, cw, ch);
-          ctx.strokeStyle = "#000000";
-          ctx.strokeRect(cardX, cardY, cw, ch);
-
-          ctx.fillStyle = fmt.isRed ? "#dc2626" : "#000000";
-          ctx.font = "bold 15px sans-serif";
-          ctx.fillText(fmt.text, cardX + cw / 2, cardY + ch / 2 + 6);
-        });
+      // five card places; dealt cards fill them
+      const [cw, ch, gap] = L.small ? [34, 48, 38] : [44, 60, 50], board = gameState.community_cards || [];
+      for (let i = 0; i < 5; i++) {
+        const x = cx - (5 * gap) / 2 + i * gap + (gap - cw) / 2, y = cy - 4;
+        ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 5);
+        if (!board[i]) { ctx.strokeStyle = "rgba(255, 255, 255, 0.22)"; ctx.lineWidth = 1.5; ctx.stroke(); continue; }
+        const fmt = formatCard(board[i]);
+        ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = fmt.isRed ? "#dc2626" : "#0f172a";
+        ctx.font = `bold ${L.small ? 15 : 18}px sans-serif`; ctx.textAlign = "center";
+        ctx.fillText(fmt.text, x + cw / 2, y + ch / 2 + 6, cw - 4);
       }
     }
 
